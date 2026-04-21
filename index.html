@@ -764,7 +764,7 @@
                     // Find nearest item
                     let nearestItem = null; let minDist = Infinity;
                     for (const obj of gameObjects) {
-                        if (obj.type === 'item') {
+                        if (obj.type === 'item' && WEAPONS[obj.itemType] && !WEAPONS[obj.itemType].melee) {
                             const d = Math.hypot(this.x - obj.x, this.y - obj.y);
                             if (d < minDist && d < this.perceptionRadius) { minDist = d; nearestItem = obj; }
                         }
@@ -789,8 +789,8 @@
                     // Stop and shoot if in range
                     if (distToPlayer < 400) {
                         this.angle += (Math.random()-0.5)*0.1; // Slight aim sway
-                        const w = WEAPONS[this.inventory[1].type];
-                        if (now - this.lastShot >= w.fireRate + 400) {
+                        const w = this.inventory[1] ? WEAPONS[this.inventory[1].type] : null;
+                        if (w && now - this.lastShot >= w.fireRate + 400) {
                             this.lastShot = now;
                             const startX = this.x + Math.cos(this.angle) * this.radius * 1.5;
                             const startY = this.y + Math.sin(this.angle) * this.radius * 1.5;
